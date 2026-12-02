@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Studio 3D — конфигуратор товаров</title>
+  <meta name="description" content="3D-конфигуратор товаров на Three.js: мебель, свет, часы, очки, обувь, украшения и мерч. Цена на лету, AR, ссылка на сборку." />
+  <meta property="og:title" content="Studio 3D — конфигуратор товаров" />
+  <meta property="og:description" content="Соберите товар в 3D: цвет, материал, опции, AR в комнате." />
+  <meta property="og:image" content="/og.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand"><span class="dot"></span>Studio<b>3D</b></div>
+      <nav id="tabs" class="tabs"></nav>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="watermark" id="watermark"></div>
+      <canvas id="view"></canvas>
+      <div id="labels" class="labels"></div>
+      <div id="loader" class="loader"><div class="ring-load"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" /></svg><span id="load-pct">0%</span></div><span id="load-text">Загружаем модель…</span></div>
+
+      <div class="stage-tools">
+        <button id="btn-rotate" class="chip" title="Автоповорот">⟳ Вращение</button>
+        <button id="btn-dims" class="chip" title="Габариты">↔ Размеры</button>
+        <button id="btn-spots" class="chip on" title="Подсказки на товаре">✦ Детали</button>
+      </div>
+      <div class="stage-tools right">
+        <button id="btn-shot" class="chip" title="Скачать картинку">⤓ Снимок</button>
+        <button id="btn-ar" class="chip dark" title="Посмотреть у себя">◎ AR в комнате</button>
+      </div>
+
+      <div class="envbar" id="envbar"></div>
+      <div class="hint">Крутите мышью или пальцем · колесо — приближение</div>
+    </main>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="kicker" id="p-kicker"></div>
+        <h1 id="p-title"></h1>
+        <p id="p-desc"></p>
+      </div>
+      <div id="options" class="options"></div>
+      <div class="panel-foot">
+        <div class="price">
+          <span>Итого</span>
+          <b id="price">0 ₽</b>
+        </div>
+        <div class="actions">
+          <button id="btn-share" class="ghost">Поделиться</button>
+          <button id="btn-order" class="primary">Оформить заказ</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" data-close>✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
